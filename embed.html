@@ -4,211 +4,136 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nebula-X</title>
-  <link rel="icon" href="https://raw.githubusercontent.com/Nebula-X-Development/Nebula-X-BETA/refs/heads/main/NEBULA_LOGO.png" type="image/png">
+  <link rel="icon" href="assets/logo.png" type="image/png">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      height: 100vh;
-      overflow: hidden;
-      font-family: Arial, sans-serif;
-      position: relative;
-      background: radial-gradient(circle at bottom, #7c2ae8, #000);
+      margin: 0; height: 100vh; overflow: hidden; font-family: Arial, sans-serif;
+      background: radial-gradient(circle at bottom, #7c2ae8, #000); color: white;
     }
-    /* Background stars */
-    .stars {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 0;
-      overflow: hidden;
-      background: transparent;
-    }
-    .star {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      background: white;
-      border-radius: 50%;
-      opacity: 0;
-      animation: twinkle 5s infinite;
-    }
-    @keyframes twinkle {
-      0% { opacity: 0; }
-      50% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-    /* Flex container for sidebar and iframe */
-    .container {
-      display: flex;
-      width: 100vw; /* Ensure full viewport width */
-      height: 100vh;
-      position: relative;
-      z-index: 1; /* Above stars */
-    }
-    /* Sidebar (Navbar) */
+    .stars { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .star { position: absolute; width: 2px; height: 2px; background: white; border-radius: 50%; opacity: 0; animation: twinkle 5s infinite; }
+    @keyframes twinkle { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+    .container { display: flex; width: 100vw; height: 100vh; position: relative; z-index: 1; }
     .sidebar {
-      width: 50px;
-      background-color: #111;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 15px;
-      transition: width 0.3s ease-in-out;
-      border-bottom: 2px solid #d580ff;
-      z-index: 2;
+      flex: 0 0 50px; background: #111; display: flex; flex-direction: column;
+      align-items: center; padding-top: 15px; transition: flex-basis .25s ease;
+      border-right: 1px solid #d580ff; z-index: 2;
     }
-    .sidebar:hover {
-      width: 70px;
+    .sidebar:hover { flex-basis: 70px; }
+    .logo { width: 40px; height: auto; margin-bottom: 10px; }
+    .divider { width: 80%; border-bottom: 1px solid #d580ff; margin-bottom: 15px; }
+    .nav-item { text-align: center; padding: 10px; margin-bottom: 15px; font-size: 16px; }
+    .nav-item a { color: #d580ff; }
+    .nav-item.selected { background: #b34cd9; border-radius: 10px; }
+    .nav-item.selected a { color: white; }
+    .viewer { flex: 1; min-width: 0; height: 100vh; display: flex; flex-direction: column; }
+    .toolbar {
+      min-height: 54px; display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+      background: rgba(17,17,17,.96); border-bottom: 1px solid #633080;
     }
-    .sidebar .logo {
-      width: 40px;
-      margin-bottom: 10px;
-      transition: transform 0.3s ease;
+    .toolbar input {
+      flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid #d580ff;
+      border-radius: 22px; outline: none; background: #080808; color: white;
     }
-    .sidebar .logo:hover {
-      transform: scale(1.2);
+    button, .open-link {
+      border: 1px solid #d580ff; background: #24102f; color: white; border-radius: 18px;
+      padding: 9px 13px; cursor: pointer; text-decoration: none; white-space: nowrap;
     }
-    .sidebar .divider {
-      width: 80%;
-      border-bottom: 1px solid #d580ff;
-      margin-bottom: 15px;
+    button:hover, .open-link:hover { background: #633080; }
+    iframe { width: 100%; flex: 1; border: 0; background: white; }
+    .notice {
+      display: none; padding: 18px; background: #171020; border-bottom: 1px solid #d580ff;
+      line-height: 1.5;
     }
-    .sidebar .nav-item {
-      text-align: center;
-      padding: 10px;
-      cursor: pointer;
-      color: #d580ff;
-      font-size: 16px;
-      transition: all 0.3s ease;
-      margin-bottom: 15px;
-    }
-    .sidebar .nav-item.selected {
-      background-color: #b34cd9;
-      border-radius: 10px;
-      color: white;
-    }
-    .sidebar .nav-item i {
-      font-size: 16px;
-    }
-    .sidebar .nav-item:hover {
-      transform: scale(1.2);
-      color: white;
-    }
-    /* Iframe container */
-    .iframe-container {
-      flex: 1;
-      height: 100vh;
-      position: relative;
-    }
-    .iframe-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
+    .notice strong { color: #e0a8ff; }
   </style>
 </head>
 <body>
-  <!-- Background stars -->
-  <div class="stars"></div>
-  
-  <!-- Main flex container -->
+  <div class="stars" aria-hidden="true"></div>
   <div class="container">
-    <!-- Sidebar (Navbar) -->
-    <div class="sidebar">
-      <a href="index.html" class="logo-link">
-        <img class="logo" src="https://raw.githubusercontent.com/Nebula-X-Development/Nebula-X-BETA/refs/heads/main/NEBULA_LOGO.png" alt="Nebula-X Logo">
-      </a>
+    <nav class="sidebar" aria-label="Main navigation">
+      <a href="index.html"><img class="logo" src="assets/logo.png" alt="Nebula-X"></a>
       <div class="divider"></div>
-      <div class="nav-item"><a href="index.html"><i class="fa fa-home" style="color:#d580ff"></i></a></div>
-      <div class="nav-item selected"><a href="search.html"><i class="fa fa-search" style="color:white;"></i></a></div>
-      <div class="nav-item"><a href="tools.html"><i class="fa-solid fa-screwdriver-wrench" style="color:#d580ff;"></i></a></div>
-      <div class="nav-item"><a href="gamepage.html"><i class="fa fa-gamepad" style="color:#d580ff;"></i></a></div>
+      <div class="nav-item"><a href="index.html" aria-label="Home"><i class="fa fa-home"></i></a></div>
+      <div class="nav-item selected"><a href="search.html" aria-label="Search"><i class="fa fa-search"></i></a></div>
+      <div class="nav-item"><a href="tools.html" aria-label="Tools"><i class="fa-solid fa-screwdriver-wrench"></i></a></div>
+      <div class="nav-item"><a href="gamepage.html" aria-label="Games"><i class="fa fa-gamepad"></i></a></div>
       <div class="divider"></div>
-      <div class="nav-item"><a href="Aboutpage.html"><i class="fa fa-circle-info" style="color:#d580ff;"></i></a></div>
-      <div class="nav-item"><a href="settings.html"><i class="fa fa-cogs" style="color:#d580ff;"></i></a></div>
-    </div>
-
-    <!-- Iframe Embed Container -->
-    <div class="iframe-container">
-      <iframe id="embed-iframe" src=""></iframe>
-    </div>
+      <div class="nav-item"><a href="Aboutpage.html" aria-label="About"><i class="fa fa-circle-info"></i></a></div>
+      <div class="nav-item"><a href="settings.html" aria-label="Settings"><i class="fa fa-cogs"></i></a></div>
+    </nav>
+    <main class="viewer">
+      <form class="toolbar" id="address-form">
+        <input id="address" type="url" autocomplete="url" placeholder="Enter a website address (https://example.com)" aria-label="Website address" required>
+        <button type="submit">Go</button>
+        <a class="open-link" id="open-external" href="#" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+      </form>
+      <div class="notice" id="notice" role="status">
+        <strong>This website may not allow embedding.</strong>
+        Some websites block being displayed inside another page. Nebula-X can't override those website settings. Use “Open in new tab” to visit the site directly.
+      </div>
+      <iframe id="embed-iframe" title="Website viewer" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </main>
   </div>
-
   <script>
-    // Helper function to retrieve query parameters by name.
-    function getParameterByName(name, url = window.location.href) {
-      name = name.replace(/[\[\]]/g, '\\$&');
-      const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
-      const results = regex.exec(url);
-      if (!results) return null;
-      if (!results[2]) return '';
-      return decodeURIComponent(results[2].replace(/\+/g, ' '));
+    const addressInput = document.getElementById('address');
+    const frame = document.getElementById('embed-iframe');
+    const external = document.getElementById('open-external');
+    const notice = document.getElementById('notice');
+
+    function normaliseAddress(value) {
+      let url;
+      try { url = new URL(value); }
+      catch { url = new URL('https://' + value); }
+      if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Only http and https websites are supported.');
+      return url.href;
     }
-  </script>
 
-  <script>
-    // Retrieve and decode the base64 encoded "h" parameter.
-    const h = getParameterByName('h');
-    const iframe = document.getElementById('embed-iframe');
-    if (h) {
+    function loadAddress(value) {
       try {
-        iframe.src = 'https://bare.nx.above.gay/embed#' + h;
-        
+        const url = normaliseAddress(value);
+        addressInput.value = url;
+        external.href = url;
+        notice.style.display = 'block';
+        frame.src = url;
+        history.replaceState(null, '', '?url=' + encodeURIComponent(url));
       } catch (error) {
-        console.error("Error loading proxy embed:", error);
-        iframe.src = 'https://bare.nx.above.gay/active/404';
+        notice.style.display = 'block';
+        notice.textContent = error.message || 'Please enter a valid website address.';
       }
-    } else {
-      iframe.src = 'https://bare.nx.above.gay/active/404';
     }
-  </script>
 
-  <script>
-    // Stars animation generation
-    document.addEventListener('DOMContentLoaded', () => {
-      const starsContainer = document.querySelector('.stars');
-      const totalStars = 400;
-      for (let i = 0; i < totalStars; i++) {
-        const star = document.createElement('div');
-        star.classList.add('star');
-        star.style.left = `${Math.random() * 100}%`;
-        star.style.top = `${Math.random() * 100}%`;
-        star.style.animationDelay = `${Math.random() * 5}s`;
-        star.style.animationDuration = `${2 + Math.random() * 3}s`;
-        starsContainer.appendChild(star);
-      }
+    document.getElementById('address-form').addEventListener('submit', event => {
+      event.preventDefault();
+      loadAddress(addressInput.value.trim());
     });
-    document.addEventListener('DOMContentLoaded', () => {
-      const savedTabCloak = localStorage.getItem('tabCloak');
-      if (savedTabCloak) {
-          const { title, icon } = JSON.parse(savedTabCloak);
-          updateTab(title, icon);
-      }
-  });
 
-  function updateTab(title, icon) {
-      document.title = title;
-      updateFavicon(icon);
-  }
+    const params = new URLSearchParams(location.search);
+    const initial = params.get('url');
+    if (initial) loadAddress(initial);
+    else {
+      notice.style.display = 'block';
+      notice.textContent = 'Enter a website address above, or return to Search to search the web.';
+      frame.removeAttribute('src');
+    }
 
-  function updateFavicon(iconURL) {
-      setTimeout(() => { // Delay to ensure DOM is ready
-          // Remove existing favicons
-          document.querySelectorAll("link[rel='icon'], link[rel='shortcut icon']").forEach(e => e.remove());
+    const stars = document.querySelector('.stars');
+    for (let i = 0; i < 160; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 5 + 's';
+      star.style.animationDuration = 2 + Math.random() * 3 + 's';
+      stars.appendChild(star);
+    }
 
-          // Create and append new favicon
-          const newFavicon = document.createElement("link");
-          newFavicon.rel = "icon";
-          newFavicon.type = "image/x-icon";
-          newFavicon.href = iconURL + `?v=${new Date().getTime()}`; // Cache-busting
-          document.head.appendChild(newFavicon);
-
-          console.log("Favicon updated to:", newFavicon.href);
-      }, 100); // Small delay to avoid execution conflicts
-  }
+    try {
+      const saved = JSON.parse(localStorage.getItem('tabCloak') || 'null');
+      if (saved && saved.title) document.title = saved.title;
+    } catch { /* Ignore invalid saved tab settings. */ }
   </script>
   <script src="panicKey.js"></script>
 </body>
