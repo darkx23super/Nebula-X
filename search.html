@@ -254,7 +254,9 @@
         // Use DuckDuckGo as the search template
         const url = search(input, "https://duckduckgo.com/?q=%s");
         // Base64 encode the resulting URL and redirect to embed.html with the encoded 'h' parameter
-        window.location.href = "embed.html?h=" + url;
+        const viewer = new URL("embed.html", window.location.href);
+        viewer.searchParams.set("url", url);
+        window.location.href = viewer.toString();
       });
     </script>
 
